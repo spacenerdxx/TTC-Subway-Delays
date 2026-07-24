@@ -2,7 +2,7 @@
 # imports 
 import numpy as np
 import pandas as pd
-import datetime as dt
+import datetime as dtpy
 import string
 
 # file paths 
@@ -196,6 +196,38 @@ subway_data = subway_data[~((subway_data['Station'] == 'BLOOR YONGE') & (~subway
 subway_data = subway_data[~((subway_data['Station'] == 'SHEPPARD YONGE') & (~subway_data['Line'].isin(['Yonge-University Line', 'Sheppard Line'])))]
 subway_data = subway_data[~((subway_data['Station'] == 'KENNEDY') & (~subway_data['Line'].isin(['Scarborough RT Line', 'Bloor-Danforth Line'])))]
 
+subway_data = subway_data[subway_data['Station'].isin(station_names)].reset_index(drop=True)
+
+# indicating the line for stations that share more than 1 line
+kennedy_srt = ((subway_data['Station']=="KENNEDY") & (subway_data['Line']=="Scarborough RT Line"))
+subway_data.loc[kennedy_srt, 'Station'] = "KENNEDY SRT"
+
+kennedy_bd = ((subway_data['Station']=="KENNEDY") & (subway_data['Line']=="Bloor-Danforth Line"))
+subway_data.loc[kennedy_bd, 'Station'] = "KENNEDY BD"
+
+sheppardyonge_shp = ((subway_data['Station']=="SHEPPARD YONGE") & (subway_data['Line']=="Sheppard Line"))
+subway_data.loc[sheppardyonge_shp, 'Station'] = "SHEPPARD YONGE SHP"
+
+sheppardyonge_yus = ((subway_data['Station']=="SHEPPARD YONGE") & (subway_data['Line']=="Yonge-University Line"))
+subway_data.loc[sheppardyonge_yus, 'Station'] = "SHEPPARD YONGE YUS"
+
+spadina_bd = ((subway_data['Station']=="SPADINA") & (subway_data['Line']=="Bloor-Danforth Line"))
+subway_data.loc[spadina_bd, 'Station'] = "SPADINA BD"
+
+spadina_yus = ((subway_data['Station']=="SPADINA") & (subway_data['Line']=="Yonge-University Line"))
+subway_data.loc[spadina_yus, 'Station'] = "SPADINA YUS"
+
+stgeorge_bd = ((subway_data['Station']=="ST GEORGE") & (subway_data['Line']=="Bloor-Danforth Line"))
+subway_data.loc[stgeorge_bd, 'Station'] = "ST GEORGE BD"
+
+stgeorge_yus = ((subway_data['Station']=="ST GEORGE") & (subway_data['Line']=="Yonge-University Line"))
+subway_data.loc[stgeorge_yus, 'Station'] = "ST GEORGE YUS"
+
+blooryonge_bd = ((subway_data['Station']=="BLOOR YONGE") & (subway_data['Line']=="Bloor-Danforth Line"))
+subway_data.loc[blooryonge_bd, 'Station'] = "BLOOR YONGE BD"
+
+blooryonge_yus = ((subway_data['Station']=="BLOOR YONGE") & (subway_data['Line']=="Yonge-University Line"))
+subway_data.loc[blooryonge_yus, 'Station'] = "BLOOR YONGE YUS"
+
 # saving cleaned data as new
-cleaned_data = subway_data[subway_data['Station'].isin(station_names)].reset_index(drop=True)
-cleaned_data.to_csv('Cleaned_Data/ttc_delays.csv', index=False)
+subway_data.to_csv('Cleaned_Data/ttc_delays.csv', index=False)
